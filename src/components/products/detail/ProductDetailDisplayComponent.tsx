@@ -1,23 +1,20 @@
-'use client'
-
-import { use } from "react"
-import { ProductResponse } from "../ProductCardComponent"
+import { ProductResponse } from "../ProductCardComponent";
 import { ProductCardDetailComponent } from "./ProductDetailComponent";
 
 export default function ProductDetailDisplayComponent({
-  product
+  product,
 }: {
-  product: Promise<ProductResponse>
+  product: ProductResponse;
 }) {
+  const { images, title, description, price } = product;
 
-  const { images, title, description, price } = use(product);
-  // console.log("Images ", images)
   return (
     <ProductCardDetailComponent
       num={2}
       images={images}
       title={title}
       description={description}
-      price={price} />
-  )
+      price={price}
+    />
+  );
 }

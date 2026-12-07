@@ -1,18 +1,26 @@
 
 import { NextRequest, NextResponse } from "next/server";
+import { getProductBaseUrl } from "@/lib/product-api";
 
-export async function GET(req:NextRequest,{
-  params
-}:{
-  params: Promise<{id:number | string}>
-}){
+export async function GET(
+  _req: NextRequest,
+  {
+    params,
+  }: {
+    params: Promise<{ id: number | string }>;
+  }
+) {
+  const { id } = await params;
+  const baseUrl = getProductBaseUrl();
+  const response = await fetch(`${baseUrl}/products/${id}`, { cache: "no-store" });
 
-  const {id} = await params;
-  console.log(`===> ProId: `, id)
+  if (!response.ok) {
+    return NextResponse.json(
+      { error: `Product ${id} not found` },
+      { status: response.status }
+    );
+  }
 
-  const response = await fetch(`${process.env.DUMMY_BASE_URL}/products/${id}`);
   const product = await response.json();
-  console.log(`===> Product: `, product);
-  
   return NextResponse.json(product);
 }

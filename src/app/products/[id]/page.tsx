@@ -1,27 +1,31 @@
 
 import ProductDetailDisplayComponent from "@/components/products/detail/ProductDetailDisplayComponent";
 import ProductDetailUseSWRComponent from "@/components/products/detail/ProductDetailUseSWRComponent";
+import { getProductBaseUrl } from "@/lib/product-api";
 
-const getSingleProduct = (proId: number) => 
-  fetch(`${process.env.DUMMY_BASE_URL}/products/${proId}`)
-  .then(data => data.json())
-  .then(product => product)
-  .catch(error => error)
+const getSingleProduct = async (proId: number) => {
+  const baseUrl = getProductBaseUrl();
+
+  const response = await fetch(`${baseUrl}/products/${proId}`, { cache: "no-store" });
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch product ${proId}`);
+  }
+
+  return response.json();
+};
 
 export default async function ProductDetailPage({
-  params
-}:{
-   params: Promise<{id: number}>
+  params,
+}: {
+  params: Promise<{ id: number }>;
 }) {
-  const {id} = await params;
-  console.log(`ProductId = `, id)
-
-  const singleProduct = getSingleProduct(id);
-  console.log(`==> single product: `, singleProduct);
+  const { id } = await params;
+  const singleProduct = await getSingleProduct(id);
 
   return (
-    <ProductDetailDisplayComponent product={singleProduct}/>
+    <ProductDetailDisplayComponent product={singleProduct} />
 
     // <ProductDetailUseSWRComponent proId={id}/>
-  )
+  );
 }

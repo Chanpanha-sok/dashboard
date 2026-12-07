@@ -155,26 +155,19 @@ const AppSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
   );
 };
 
-interface SidebarComponentProps {
-  className?: string;
-}
-
-export default function DashboardLayout(
-  {
-    className,
-    children,
-    users,
-    team,
-    products
-  }: {
-    className: SidebarComponentProps,
-    children: React.ReactNode,
-    users: React.ReactNode,
-    team: React.ReactNode,
-    products: React.ReactNode
-  }) {
+export default function DashboardLayout({
+  children,
+  users,
+  team,
+  products,
+}: {
+  children: React.ReactNode;
+  users?: React.ReactNode;
+  team?: React.ReactNode;
+  products?: React.ReactNode;
+}) {
   return (
-    <SidebarProvider className={cn(className)}>
+    <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
         <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
@@ -196,7 +189,6 @@ export default function DashboardLayout(
           </Breadcrumb>
         </header>
         <div className="flex flex-1 flex-col gap-4 p-4 ">
-          {/* <div className="min-h-screen flex-1 rounded-xl bg-muted/50 md:min-h-min" /> */}
           {products}
           {team}
           {users}
@@ -205,4 +197,5 @@ export default function DashboardLayout(
       </SidebarInset>
     </SidebarProvider>
   );
-};
+}
+

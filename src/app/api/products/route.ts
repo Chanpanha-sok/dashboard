@@ -1,12 +1,19 @@
 
 
 import { NextResponse } from "next/server";
+import { getProductBaseUrl } from "@/lib/product-api";
 
-export async function GET(){
-  
-  const response = await fetch(`${process.env.DUMMY_BASE_URL}/products`);
+export async function GET() {
+  const baseUrl = getProductBaseUrl();
+  const response = await fetch(`${baseUrl}/products`, { cache: "no-store" });
+
+  if (!response.ok) {
+    return NextResponse.json(
+      { error: "Failed to fetch products" },
+      { status: response.status }
+    );
+  }
 
   const product = await response.json();
-  console.log(`===> Product: `, product)
   return NextResponse.json(product);
 }

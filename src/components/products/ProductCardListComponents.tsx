@@ -12,14 +12,31 @@ export default function ProductCardListComponents() {
 
   // create effect for side-effect (api, web socket)
   useEffect(() => {
-    // write logic of fetching api 
     async function fetchData() {
-      const respones = await fetch(`/api/products`); //call api route 
-      const data = await respones.json(); //convert from json to js object
-      setProducts(data.products);
+      try {
+        const response = await fetch(`/api/products`);
+
+        if (!response.ok) {
+          setProducts([]);
+          return;
+        }
+
+        const data = await response.json();
+        const nextProducts = Array.isArray(data?.products)
+          ? data.products
+          : Array.isArray(data)
+            ? data
+            : [];
+
+        setProducts(nextProducts);
+      } catch (error) {
+        console.error("Failed to load products:", error);
+        setProducts([]);
+      }
     }
-    fetchData(); //calling fetchData function
-  },[])
+
+    fetchData();
+  }, [])
 
   // There are 3 dependencies of useEffect hook
   // 1. empty depedencies
